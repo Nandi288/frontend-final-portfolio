@@ -7,7 +7,7 @@
 
 A modernized, high-performance developer portfolio re-engineered from an earlier static HTML, CSS, and vanilla JavaScript codebase into a component-driven Single Page Application using React (Vite) and Tailwind CSS. The application showcases full-stack .NET software projects, hackathon achievements, verified academic credentials, and an integrated contact pipeline with persistent dark mode and WCAG AA accessibility.
 
-- **Live Deployment:** [https://6aee1bb704c290dbe9c3a93a--nandidevfolio.netlify.app/](https://6aee1bb704c290dbe9c3a93a--nandidevfolio.netlify.app/)
+- **Live Deployment:** [https://6aee1bb704c290dbe9c3a93a--nandidevfolio.netlify.app/](https://nandidevfolio.netlify.app/)
 - **GitHub Repository:** [https://github.com/Nandi288/frontend-final-portfolio](https://github.com/Nandi288/frontend-final-portfolio)
 
 ---
