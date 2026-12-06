@@ -9,7 +9,7 @@ export default function Experience() {
           Experience &amp; <span className="text-emerald-600 dark:text-emerald-400">Hackathons.</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">
-          An overview of collaborative sprint teams, hackathons, and technical development programs[cite: 6, 7].
+          An overview of software engineering roles, national delegations, collaborative sprint teams, and hackathons.
         </p>
       </div>
 

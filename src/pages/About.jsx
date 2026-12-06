@@ -24,10 +24,10 @@ export default function About() {
     {
       institution: "Durban University of Technology",
       qualification: "Diploma in ICT: Application Development",
-      period: "2024 – 2026",
-      status: "Final Year Student",
+      period: "2024 – November 2026",
+      status: "Completed",
       details:
-        "Comprehensive focus on full-stack application development, software architecture patterns, relational database modeling, cloud services, and object-oriented programming with C# and .NET.",
+        "Comprehensive focus on full-stack application development, software architecture patterns, relational database modeling, cloud services and object-oriented programming with C# and .NET.",
     },
     {
       institution: "J.G. Zuma High School",
@@ -41,14 +41,10 @@ export default function About() {
 
   return (
     <div className="py-8 space-y-16 max-w-5xl mx-auto">
-      
-  
       <section className="relative rounded-[32px] border border-white/60 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl p-8 sm:p-12 shadow-xl shadow-zinc-200/50 dark:shadow-none overflow-hidden">
         <div className="absolute top-0 right-1/4 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-         
           <div className="lg:col-span-4 flex justify-center">
             <div className="relative w-56 h-72 sm:w-64 sm:h-80 rounded-3xl p-2 bg-gradient-to-tr from-emerald-500/30 via-white/40 dark:via-zinc-800 to-teal-400/30 shadow-2xl border border-white/80 dark:border-zinc-700">
               <img
@@ -62,7 +58,6 @@ export default function About() {
             </div>
           </div>
 
-         
           <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">
               ABOUT ME
@@ -71,17 +66,16 @@ export default function About() {
               Building Resilient Web Systems &amp; <span className="text-emerald-600 dark:text-emerald-400">Impactful Software.</span>
             </h1>
             <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
-              I am an Information and Communication Technology undergraduate completing my diploma in <strong>Application Development</strong> at the <strong>Durban University of Technology</strong>. My primary engineering focus is designing and deploying scalable, secure full-stack software systems utilizing <strong>C#, ASP.NET Core MVC, Entity Framework Core, SQL Server</strong>, and <strong>Microsoft Azure</strong>.
+              I am an Information and Communication Technology graduate holding a <strong>Diploma in ICT: Application Development</strong> from the <strong>Durban University of Technology</strong> and currently serving as a <strong>Frontend Software Engineering Intern at CVSpan</strong>. My engineering focus spans responsive frontend UI systems in <strong>React</strong> and scalable backend architecture using <strong>C#, ASP.NET Core MVC, Entity Framework Core, SQL Server</strong> and <strong>Microsoft Azure</strong>.
             </p>
             <p className="text-zinc-600 dark:text-zinc-300 text-sm sm:text-base leading-relaxed">
-              I thrive in sprint teams and fast-paced hackathons. I have engineered real-world products ranging from <em>Indlela</em> (a youth learning-to-employment pathway with integrated CV generation) to <em>HerCycle</em> (a digital B2B marketplace supporting female micro-entrepreneurs).
+              Beyond sprint teams and hackathons where I engineered products like <em>Indlela</em> and <em>HerCycle</em>.I represented DUT as a student delegate on President Cyril Ramaphosa’s <strong>Silicon Valley Presidential Working Visit</strong> in November 2026, engaging with innovators at Stanford University, Cisco, Microsoft, Palo Alto and Sacramento State University.
             </p>
 
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-medium">
               <strong>Professional Mission:</strong> To engineer maintainable, secure backend logic and intuitive interfaces that bridge community needs with production-ready software.
             </div>
           </div>
-
         </div>
       </section>
 
@@ -105,7 +99,6 @@ export default function About() {
         </div>
       </section>
 
-    
       <section className="space-y-6">
         <div>
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">
@@ -147,7 +140,6 @@ export default function About() {
         </div>
       </section>
 
-
       <section className="space-y-6">
         <div>
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">
@@ -182,7 +174,6 @@ export default function About() {
         </div>
       </section>
 
-    
       <div className="flex flex-wrap items-center justify-between p-6 sm:p-8 rounded-3xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
         <div>
           <h3 className="font-bold text-zinc-900 dark:text-white text-base">Explore My Hackathons &amp; Industry Sprints</h3>
@@ -195,7 +186,6 @@ export default function About() {
           View Experience &rarr;
         </Link>
       </div>
-
     </div>
   );
 }

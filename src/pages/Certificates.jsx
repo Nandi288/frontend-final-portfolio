@@ -5,13 +5,22 @@ export default function Certificates() {
 
   const credentials = [
     {
-      id: "cybersecurity",
-      category: "security",
-      provider: "Security",
-      title: "Cybersecurity Certification",
-      subtitle: "Foundations & Threat Defense",
-      pdfUrl: "/certificates/cybersecurity-certificate.pdf",
-      downloadName: "Nandi_Shandu_Cybersecurity_Certificate.pdf",
+      id: "techbridge",
+      category: "awards",
+      provider: "Women Techmakers & TechBridge Innovation Foundation",
+      title: "Frontend Development Tech Mentorship Program 2026",
+      subtitle: "Top-Performing Student · Frontend Track (Aug – Nov 2026)",
+      pdfUrl: "/certificates/Nandi_Shandu_Frontend.png",
+      downloadName: "Nandi_Shandu_Frontend_Mentorship_Certificate.png",
+    },
+    {
+      id: "geekedon",
+      category: "awards",
+      provider: "Geekulcha",
+      title: "Geeked-On Incubation Program",
+      subtitle: "1st Place Award · Annual Geekulcha Hackathon 2026",
+      pdfUrl: "/images/geekedon-certificate.jpeg",
+      downloadName: "Nandi_Shandu_GeekedOn_Certificate.jpeg",
     },
     {
       id: "fnb-academy",
@@ -21,6 +30,15 @@ export default function Certificates() {
       subtitle: "Industry Preparation & App Development (FNB App of the Year Track)",
       pdfUrl: "/certificates/fnb-academy-certificate.pdf",
       downloadName: "Nandi_Shandu_FNB_Academy_Certificate.pdf",
+    },
+    {
+      id: "cybersecurity",
+      category: "security",
+      provider: "Security",
+      title: "Cybersecurity Certification",
+      subtitle: "Foundations & Threat Defense",
+      pdfUrl: "/certificates/cybersecurity-certificate.pdf",
+      downloadName: "Nandi_Shandu_Cybersecurity_Certificate.pdf",
     },
     {
       id: "linux",
@@ -39,23 +57,6 @@ export default function Certificates() {
       subtitle: "Network Architecture & Routing",
       pdfUrl: "/certificates/packet-tracer-certificate.pdf",
       downloadName: "Nandi_Shandu_Packet_Tracer_Certificate.pdf",
-    },
-    {
-      id: "geekedon",
-      category: "awards",
-      provider: "Geekulcha",
-      title: "Geeked-On Incubation Program",
-      subtitle: "1st Place Award · Annual Geekulcha Hackathon 2026",
-      pdfUrl: "/images/geekedon-certificate.jpeg",
-      downloadName: "Nandi_Shandu_GeekedOn_Certificate.jpeg",
-    },
-    {
-      id: "techbridge",
-      category: "awards",
-      provider: "Tech Mentorship Program",
-      title: "Front-End Track Mentorship",
-      subtitle: "3-Month Intensive Front-End Development",
-      inProgress: true,
     },
   ];
 
@@ -76,7 +77,6 @@ export default function Certificates() {
         </p>
       </div>
 
-      
       <div className="flex flex-wrap gap-2">
         {[
           { label: "All", value: "all" },
@@ -98,7 +98,7 @@ export default function Certificates() {
         ))}
       </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filtered.map((item) => (
           <div
             key={item.id}
@@ -120,7 +120,7 @@ export default function Certificates() {
               {item.inProgress ? (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                  In Progress · Concluding Mid-Nov 2026
+                  In Progress
                 </span>
               ) : (
                 <div className="flex items-center gap-3">

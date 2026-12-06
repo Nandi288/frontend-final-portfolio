@@ -15,7 +15,7 @@ export default function Home() {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Available for tech-related opportunities
+              Frontend Software Engineering Intern @ CVSpan
             </div>
 
             <div className="space-y-1">
@@ -31,10 +31,9 @@ export default function Home() {
             </div>
 
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-              Final-year ICT Application Development student at Durban University of Technology specializing in C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, and Microsoft Azure cloud solutions.
+              ICT Application Development graduate from Durban University of Technology and Frontend Software Engineering Intern at CVSpan, specializing in C#, ASP.NET Core MVC, React, SQL Server, and Microsoft Azure cloud solutions.
             </p>
 
-         
             <div className="pt-2 flex flex-wrap gap-4 justify-center lg:justify-start">
               <Link
                 to="/contact"
@@ -67,7 +66,6 @@ export default function Home() {
             </div>
           </div>
 
-        
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-tr from-emerald-500/40 via-white/50 dark:via-zinc-800 to-teal-400/40 shadow-2xl">
               <img
