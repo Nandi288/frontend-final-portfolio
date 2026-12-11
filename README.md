@@ -83,6 +83,16 @@ Follow these instructions to clone, run, and build the project locally:
    npm run preview
    ```
 
+### Ask AI About Nandi
+
+The chat widget uses a Netlify Function and Google Gemini. Add your key to the root `.env` file:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+For local development with the function enabled, run `npx netlify-cli dev` and open the local URL it prints. For production, set `GEMINI_API_KEY` in the Netlify site environment variables; never expose it with a `VITE_` prefix.
+
 ---
 
 ## Screenshots

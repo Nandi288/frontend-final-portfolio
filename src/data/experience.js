@@ -3,7 +3,7 @@ export const experiences = [
     id: "cvspan-internship",
     role: "Frontend Software Engineering Intern",
     organization: "CVSpan",
-    period: "Starting Dec 2026",
+    period: "Starting January 2027",
     badge: "Incoming",
     isOngoing: true,
     description:

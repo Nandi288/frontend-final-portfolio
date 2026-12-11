@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import SkipLink from "./components/SkipLink";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import AskAIWidget from "./components/AskAIWidget";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -56,6 +57,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <AskAIWidget />
       </div>
     </BrowserRouter>
   );

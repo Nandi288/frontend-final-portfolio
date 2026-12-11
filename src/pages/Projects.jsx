@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 
@@ -31,6 +32,8 @@ function ProjectThumbnail({ image, title }) {
 }
 
 export default function Projects() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="py-8 space-y-12 max-w-6xl mx-auto">
       <div>
@@ -44,10 +47,14 @@ export default function Projects() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {projects.map((project) => (
-          <div
+        {projects.map((project, index) => (
+          <motion.div
             key={project.id}
             className="group border border-white/80 dark:border-zinc-800/80 rounded-3xl overflow-hidden bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition duration-200"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.24), ease: "easeOut" }}
           >
             <div>
               <div className="h-48 bg-zinc-100 dark:bg-zinc-800/60 border-b border-zinc-200/80 dark:border-zinc-800 relative overflow-hidden flex items-center justify-center">
@@ -111,7 +118,7 @@ export default function Projects() {
                 )}
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

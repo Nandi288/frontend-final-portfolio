@@ -1,9 +1,28 @@
+import { Fragment } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import { experiences } from "../data/experience";
 
+const heroWords = ["Full-Stack", "&", ".NET", "Developer"];
+const headlineVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12 },
+  },
+};
+const wordVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
+
 export default function Home() {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="space-y-20 py-6">
@@ -15,7 +34,7 @@ export default function Home() {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 text-xs font-semibold text-emerald-800 dark:text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              Frontend Software Engineering Intern @ CVSpan
+              Incoming Frontend Software Engineering Intern @ CVSpan · Starting January 2027
             </div>
 
             <div className="space-y-1">
@@ -25,13 +44,25 @@ export default function Home() {
               <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">
                 Nandi-Gabriella Shandu
               </h1>
-              <p className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight leading-tight pt-1">
-                Full-Stack &amp; .NET Developer
-              </p>
+              <motion.p
+                className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight leading-tight pt-1"
+                variants={headlineVariants}
+                initial={shouldReduceMotion ? false : "hidden"}
+                animate="visible"
+              >
+                {heroWords.map((word, index) => (
+                  <Fragment key={word}>
+                    {index > 0 && " "}
+                    <motion.span className="inline-block" variants={wordVariants}>
+                      {word}
+                    </motion.span>
+                  </Fragment>
+                ))}
+              </motion.p>
             </div>
 
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
-              ICT Application Development graduate from Durban University of Technology and Frontend Software Engineering Intern at CVSpan, specializing in C#, ASP.NET Core MVC, React, SQL Server, and Microsoft Azure cloud solutions.
+              ICT Application Development graduate from Durban University of Technology and incoming Frontend Software Engineering Intern at CVSpan, starting January 2027. Specializing in C#, ASP.NET Core MVC, React, SQL Server, and Microsoft Azure cloud solutions.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4 justify-center lg:justify-start">
@@ -160,10 +191,14 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <div
+          {featuredProjects.map((project, index) => (
+            <motion.div
               key={project.id}
               className="group border border-white/80 dark:border-zinc-800/80 rounded-3xl overflow-hidden bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md flex flex-col justify-between shadow-sm hover:shadow-lg hover:border-emerald-500/50 transition duration-200"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.24), ease: "easeOut" }}
             >
               <div>
                 <div className="h-44 bg-zinc-100 dark:bg-zinc-800 border-b border-zinc-200/80 dark:border-zinc-800 overflow-hidden">
@@ -193,7 +228,7 @@ export default function Home() {
                   Case Study &rarr;
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
