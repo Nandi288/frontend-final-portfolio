@@ -70,9 +70,9 @@ export default function Certificates() {
   return (
     <div className="py-8 space-y-8 max-w-5xl mx-auto">
       <div>
-        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">— CREDENTIALS</p>
+        <p className="text-xs font-bold text-cyan-600 dark:text-cyan-400 tracking-widest uppercase">— CREDENTIALS</p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
-          Verified <span className="text-emerald-600 dark:text-emerald-400">Certificates &amp; Awards.</span>
+          Verified <span className="text-cyan-600 dark:text-cyan-400">Certificates &amp; Awards.</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">
           Continuous technical training, networking credentials, and hackathon honors.
@@ -91,8 +91,8 @@ export default function Certificates() {
             onClick={() => setFilter(tab.value)}
             className={`px-4 py-2 rounded-full text-xs font-semibold transition ${
               filter === tab.value
-                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
-                : "bg-white/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-emerald-500"
+                ? "bg-cyan-600 text-white shadow-md shadow-cyan-600/20"
+                : "bg-white/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-cyan-500"
             }`}
           >
             {tab.label}
@@ -104,14 +104,14 @@ export default function Certificates() {
         {filtered.map((item, index) => (
           <motion.div
             key={item.id}
-            className={`p-6 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] flex flex-col justify-between shadow-sm hover:border-emerald-500/50 transition ${index < 2 ? "md:col-span-6" : "md:col-span-4"}`}
+            className={`p-6 rounded-3xl border border-zinc-200/80 dark:border-cyan-500/40 bg-white dark:bg-[#151e29] flex flex-col justify-between shadow-sm hover:border-cyan-500/50 transition ${index < 2 ? "md:col-span-6" : "md:col-span-4"}`}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
           >
             <div className="space-y-2">
-              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
+              <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">
                 {item.provider}
               </span>
               <h2 className="text-lg font-bold text-zinc-900 dark:text-white leading-snug">
@@ -124,8 +124,8 @@ export default function Certificates() {
 
             <div className="pt-4 mt-2 border-t border-zinc-100 dark:border-zinc-800/60">
               {item.inProgress ? (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-medium">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300 text-xs font-medium">
+                  <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping" />
                   In Progress
                 </span>
               ) : (
@@ -134,14 +134,14 @@ export default function Certificates() {
                     href={item.pdfUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-semibold px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 transition shadow-sm"
+                    className="text-xs font-semibold px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500 transition shadow-sm"
                   >
                     View
                   </a>
                   <a
                     href={item.pdfUrl}
                     download={item.downloadName}
-                    className="text-xs font-semibold px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 transition shadow-sm"
+                    className="text-xs font-semibold px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-cyan-500 transition shadow-sm"
                   >
                     Download
                   </a>

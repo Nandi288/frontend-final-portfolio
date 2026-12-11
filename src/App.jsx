@@ -37,7 +37,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="flex flex-col min-h-screen bg-zinc-50 dark:bg-[#0b0f17] text-zinc-900 dark:text-zinc-100 antialiased transition-colors duration-300">
+      <div className="flex flex-col min-h-screen bg-[#eef2f6] dark:bg-[#0d131a] text-zinc-900 dark:text-zinc-100 antialiased transition-colors duration-300">
         <SkipLink />
         <Navbar theme={theme} toggleTheme={toggleTheme} />
         <main

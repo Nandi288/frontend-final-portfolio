@@ -20,13 +20,13 @@ function ProjectThumbnail({ image, title }) {
   }
 
   return (
-    <div className="w-full h-full bg-gradient-to-br from-emerald-950/40 via-zinc-900 to-zinc-950 flex flex-col items-center justify-center p-6 text-center space-y-2 border-b border-zinc-200 dark:border-zinc-800">
-      <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 shadow-lg shadow-emerald-500/10">
+    <div className="w-full h-full bg-gradient-to-br from-cyan-950/40 via-zinc-900 to-zinc-950 flex flex-col items-center justify-center p-6 text-center space-y-2 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-500 shadow-lg shadow-cyan-500/10">
         <svg className="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M17 6H7c-3.87 0-7 3.13-7 7 0 3.23 2.19 5.95 5.16 6.78.6.17 1.23-.2 1.34-.82.04-.22 0-.44-.11-.63l-1.07-2.14C5.1 15.75 5 15.39 5 15c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2 0 .39-.1.75-.32 1.19l-1.07 2.14c-.11.19-.15.41-.11.63.11.62.74.99 1.34.82 2.97-.83 5.16-3.55 5.16-6.78 0-3.87-3.13-7-7-7zm-9 6H6v-2h2v2zm7-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm3 3c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" />
         </svg>
       </div>
-      <p className="text-[11px] font-bold text-emerald-500 tracking-wider uppercase">Android App</p>
+      <p className="text-[11px] font-bold text-cyan-500 tracking-wider uppercase">Android App</p>
     </div>
   );
 }
@@ -37,9 +37,9 @@ export default function Projects() {
   return (
     <div className="py-8 space-y-12 max-w-6xl mx-auto">
       <div>
-        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">— PORTFOLIO</p>
+        <p className="text-xs font-bold text-cyan-600 dark:text-cyan-400 tracking-widest uppercase">— PORTFOLIO</p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
-          Engineered Systems &amp; <span className="text-emerald-600 dark:text-emerald-400">Applications.</span>
+          Engineered Systems &amp; <span className="text-cyan-600 dark:text-cyan-400">Applications.</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">
           Enterprise .NET portals, mobile applications, and cloud-integrated systems.
@@ -50,7 +50,7 @@ export default function Projects() {
         {projects.map((project, index) => (
           <motion.div
             key={project.id}
-            className={`group md:col-span-1 ${index === 0 ? "lg:col-span-7" : index === 1 ? "lg:col-span-5" : "lg:col-span-4"} border border-zinc-200/80 dark:border-emerald-900/40 rounded-3xl overflow-hidden bg-white dark:bg-[#0b0f17] flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition duration-200`}
+            className={`group md:col-span-1 ${index === 0 ? "lg:col-span-7" : index === 1 ? "lg:col-span-5" : "lg:col-span-4"} border border-zinc-200/80 dark:border-cyan-500/40 rounded-3xl overflow-hidden bg-white dark:bg-[#151e29] flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-cyan-500/50 transition duration-200`}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -62,7 +62,7 @@ export default function Projects() {
               </div>
 
               <div className="p-6 space-y-3">
-                <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
+                <span className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">
                   {project.tagline}
                 </span>
                 <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
@@ -88,7 +88,7 @@ export default function Projects() {
             <div className="p-6 pt-0 border-t border-zinc-100 dark:border-zinc-800/60 mt-4 flex items-center justify-between">
               <Link
                 to={`/projects/${project.id}`}
-                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                className="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline"
               >
                 Case Study &rarr;
               </Link>
@@ -98,7 +98,7 @@ export default function Projects() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
+                    className="p-1.5 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition"
                     aria-label="GitHub Repository"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -111,7 +111,7 @@ export default function Projects() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] font-bold px-3 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm"
+                    className="text-[11px] font-bold px-3 py-1 rounded-lg bg-cyan-600 text-white hover:bg-cyan-500 transition shadow-sm"
                   >
                     Live Demo
                   </a>

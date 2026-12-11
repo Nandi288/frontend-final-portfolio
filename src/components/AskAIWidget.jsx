@@ -120,14 +120,14 @@ export default function AskAIWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
             transition={springTransition}
-            className="fixed bottom-24 right-4 z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-[28px] border border-zinc-200/90 bg-white/95 shadow-2xl shadow-zinc-950/20 backdrop-blur-xl dark:border-emerald-900/50 dark:bg-[#0b0f17]/95 dark:shadow-[0_0_50px_rgba(16,185,129,0.12)] sm:right-6"
+            className="fixed bottom-24 right-4 z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-[28px] border border-zinc-200/90 bg-white/95 shadow-2xl shadow-zinc-950/20 backdrop-blur-xl dark:border-cyan-500/40 dark:bg-[#151e29]/95 dark:shadow-[0_0_50px_rgba(6,182,212,0.12)] sm:right-6"
             onKeyDown={(event) => {
               if (event.key === "Escape") closeWidget();
             }}
           >
-            <div className="flex items-center justify-between border-b border-zinc-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/80 px-5 py-4 dark:border-emerald-900/40 dark:from-emerald-950/50 dark:to-teal-950/30">
+            <div className="flex items-center justify-between border-b border-zinc-200/80 bg-gradient-to-r from-cyan-50 to-cyan-50/80 px-5 py-4 dark:border-cyan-500/40 dark:from-cyan-950/50 dark:to-cyan-950/30">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-200/80 bg-white text-emerald-700 shadow-sm dark:border-emerald-800/60 dark:bg-zinc-900 dark:text-emerald-300">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-200/80 bg-white text-cyan-700 shadow-sm dark:border-cyan-500/40 dark:bg-[#151e29] dark:text-cyan-300">
                   <Sparkles size={20} aria-hidden="true" />
                 </span>
                 <div>
@@ -142,7 +142,7 @@ export default function AskAIWidget() {
               <button
                 type="button"
                 onClick={closeWidget}
-                className="rounded-xl p-2 text-zinc-500 transition hover:bg-white hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                className="rounded-xl p-2 text-zinc-500 transition hover:bg-white hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-500 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                 aria-label="Close AI Concierge"
               >
                 <X size={20} aria-hidden="true" />
@@ -164,10 +164,10 @@ export default function AskAIWidget() {
                   <p
                     className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       message.role === "user"
-                        ? "rounded-br-md bg-emerald-700 text-white shadow-sm shadow-emerald-900/10"
+                        ? "rounded-br-md bg-cyan-600 text-white shadow-sm shadow-cyan-900/10"
                         : message.role === "error"
                           ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200"
-                          : "rounded-bl-md border border-zinc-200/80 bg-white text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200"
+                          : "rounded-bl-md border border-zinc-200/80 bg-white text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-[#151e29] dark:text-zinc-200"
                     }`}
                   >
                     {message.content}
@@ -182,7 +182,7 @@ export default function AskAIWidget() {
                       key={prompt}
                       type="button"
                       onClick={() => sendQuestion(prompt)}
-                      className="rounded-full border border-emerald-200 bg-white px-3 py-2 text-left text-xs font-medium text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-emerald-900/70 dark:bg-zinc-900/80 dark:text-emerald-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/40"
+                      className="rounded-full border border-cyan-200 bg-white px-3 py-2 text-left text-xs font-medium text-cyan-800 transition hover:border-cyan-400 hover:bg-cyan-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-500 dark:border-cyan-500/40 dark:bg-[#151e29] dark:text-cyan-200 dark:hover:border-cyan-700 dark:hover:bg-cyan-950/60"
                     >
                       {prompt}
                     </button>
@@ -193,11 +193,11 @@ export default function AskAIWidget() {
               {isLoading && (
                 <div className="flex items-center gap-2" role="status" aria-label="AI Concierge is typing">
                   <span className="sr-only">AI Concierge is typing</span>
-                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-zinc-200/80 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-zinc-200/80 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-[#151e29]">
                     {[0, 1, 2].map((dot) => (
                       <motion.span
                         key={dot}
-                        className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                        className="h-2 w-2 rounded-full bg-cyan-600 dark:bg-cyan-400"
                         animate={shouldReduceMotion ? {} : { y: [0, -4, 0], opacity: [0.45, 1, 0.45] }}
                         transition={{
                           duration: 0.8,
@@ -215,7 +215,7 @@ export default function AskAIWidget() {
 
             <form
               onSubmit={handleSubmit}
-              className="flex items-end gap-2 border-t border-zinc-200/80 bg-white/90 p-3 backdrop-blur-xl dark:border-zinc-800 dark:bg-[#0b0f17]/95 sm:p-4"
+              className="flex items-end gap-2 border-t border-zinc-200/80 bg-white/90 p-3 backdrop-blur-xl dark:border-zinc-800 dark:bg-[#151e29]/95 sm:p-4"
             >
               <label htmlFor="ask-ai-question" className="sr-only">
                 Your question
@@ -228,12 +228,12 @@ export default function AskAIWidget() {
                 placeholder="Ask a question..."
                 maxLength={800}
                 rows={1}
-                className="max-h-28 min-h-11 flex-1 resize-y rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-white dark:placeholder:text-zinc-500"
+                className="max-h-28 min-h-11 flex-1 resize-y rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/15 dark:border-zinc-700 dark:bg-[#151e29] dark:text-white dark:placeholder:text-zinc-500"
               />
               <button
                 type="submit"
                 disabled={!question.trim() || isLoading}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-md shadow-emerald-900/15 transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-600 text-white shadow-md shadow-cyan-900/15 transition hover:bg-cyan-800 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
                 aria-label="Send question"
               >
                 <ArrowUp size={19} aria-hidden="true" />
@@ -250,7 +250,7 @@ export default function AskAIWidget() {
         whileHover={shouldReduceMotion ? undefined : { y: -2 }}
         whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
         transition={springTransition}
-        className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-950/25 backdrop-blur-xl hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 sm:right-6"
+        className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-600 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-cyan-950/25 backdrop-blur-xl hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 sm:right-6"
         aria-expanded={isOpen}
         aria-controls={isOpen ? "ask-ai-panel" : undefined}
         aria-label={isOpen ? "Close AI Concierge" : "Ask AI About Nandi"}

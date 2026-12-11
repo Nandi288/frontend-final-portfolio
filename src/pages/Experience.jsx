@@ -7,9 +7,9 @@ export default function Experience() {
   return (
     <div className="py-8 space-y-8 max-w-5xl mx-auto">
       <div>
-        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">MILESTONES</p>
+        <p className="text-xs font-bold text-cyan-600 dark:text-cyan-400 tracking-widest uppercase">MILESTONES</p>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-tight mt-1">
-          Experience &amp; <span className="text-emerald-600 dark:text-emerald-400">Hackathons.</span>
+          Experience &amp; <span className="text-cyan-600 dark:text-cyan-400">Hackathons.</span>
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2">
           An overview of software engineering roles, national delegations, collaborative sprint teams, and hackathons.
@@ -22,8 +22,8 @@ export default function Experience() {
             key={exp.id}
             className={`p-6 sm:p-8 rounded-3xl border transition duration-200 ${
               exp.isOngoing
-                ? "bg-emerald-50 dark:bg-zinc-900/80 border-emerald-300 dark:border-emerald-800/70 shadow-lg shadow-emerald-500/5"
-                : "bg-white dark:bg-[#0b0f17] border-zinc-200/80 dark:border-emerald-900/40 hover:border-emerald-500/50 shadow-sm"
+                ? "bg-cyan-50 dark:bg-[#151e29] border-cyan-300 dark:border-cyan-500/40 shadow-lg shadow-cyan-500/5"
+                : "bg-white dark:bg-[#151e29] border-zinc-200/80 dark:border-cyan-500/40 hover:border-cyan-500/50 shadow-sm"
             } ${index === 0 ? "md:col-span-12" : "md:col-span-6"}`}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -32,7 +32,7 @@ export default function Experience() {
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
+                <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wide">
                   {exp.organization}
                 </span>
                 <h2 className="text-xl font-bold text-zinc-900 dark:text-white mt-0.5">
@@ -43,8 +43,8 @@ export default function Experience() {
               <span
                 className={`self-start px-3.5 py-1 rounded-full text-xs font-bold border ${
                   exp.isOngoing
-                    ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800"
-                    : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40"
+                    ? "bg-cyan-100 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/40"
+                    : "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-500/40"
                 }`}
               >
                 {exp.badge}
