@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
+
+const suggestedPrompts = [
+  "What is Nandi's role at CVSpan?",
+  "Show her C# and React projects",
+  "Tell me about her hackathon wins",
+];
 
 const welcomeMessage = {
   id: "welcome",
   role: "assistant",
-  content: "Hi! Ask me about Nandi's background, skills, projects, or experience.",
+  content: "Hi! I’m Nandi’s AI Concierge. What would you like to know about her?",
 };
 
 export default function AskAIWidget() {
@@ -34,9 +40,8 @@ export default function AskAIWidget() {
     toggleButtonRef.current?.focus();
   };
 
-  const sendQuestion = async (event) => {
-    event.preventDefault();
-    const trimmedQuestion = question.trim();
+  const sendQuestion = async (rawQuestion) => {
+    const trimmedQuestion = rawQuestion.trim();
     if (!trimmedQuestion || isLoading) return;
 
     const history = messages
@@ -52,7 +57,7 @@ export default function AskAIWidget() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("/.netlify/functions/ask-ai", {
+      const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: trimmedQuestion, history }),
@@ -62,11 +67,14 @@ export default function AskAIWidget() {
       try {
         result = await response.json();
       } catch {
-        throw new Error("The AI service returned an invalid response. Please try again.");
+        result = {};
       }
 
       if (!response.ok || typeof result?.answer !== "string") {
-        throw new Error(result?.error || "The AI assistant couldn't answer just now. Please try again.");
+        console.error(
+          `[AI Concierge] Chat function returned HTTP ${response.status}${result?.code ? ` (${result.code})` : ""}.`,
+        );
+        throw new Error(result?.error || "The AI Concierge is temporarily unavailable. Please try again.");
       }
 
       setMessages((current) => [
@@ -74,6 +82,9 @@ export default function AskAIWidget() {
         { id: `${Date.now()}-answer`, role: "assistant", content: result.answer },
       ]);
     } catch (error) {
+      if (error instanceof TypeError) {
+        console.error("[AI Concierge] Chat function request failed (network error).");
+      }
       setMessages((current) => [
         ...current,
         {
@@ -87,108 +98,166 @@ export default function AskAIWidget() {
     }
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    sendQuestion(question);
+  };
+
+  const springTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { type: "spring", stiffness: 360, damping: 32 };
+
   return (
     <>
-      {isOpen && (
-        <section
-          id="ask-ai-panel"
-          role="dialog"
-          aria-labelledby="ask-ai-title"
-          aria-modal="false"
-          className="fixed bottom-24 right-4 z-50 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl shadow-zinc-950/20 dark:border-zinc-700 dark:bg-zinc-900"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") closeWidget();
-          }}
-        >
-          <div className="flex items-center justify-between bg-emerald-700 px-5 py-4 text-white">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15">
-                <Sparkles size={20} aria-hidden="true" />
-              </span>
-              <div>
-                <h2 id="ask-ai-title" className="font-bold">Ask AI About Nandi</h2>
-                <p className="text-xs text-emerald-100">Portfolio assistant</p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={closeWidget}
-              className="rounded-xl p-2 text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-              aria-label="Close chat"
-            >
-              <X size={20} aria-hidden="true" />
-            </button>
-          </div>
-
-          <div
-            className="flex-1 space-y-3 overflow-y-auto bg-zinc-50 p-4 dark:bg-zinc-950/60"
-            role="log"
-            aria-live="polite"
-            aria-relevant="additions text"
-            aria-label="Chat messages"
+      <AnimatePresence>
+        {isOpen && (
+          <motion.aside
+            id="ask-ai-panel"
+            role="dialog"
+            aria-labelledby="ask-ai-title"
+            aria-modal="false"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
+            transition={springTransition}
+            className="fixed bottom-24 right-4 z-50 flex h-[min(42rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-[28px] border border-zinc-200/90 bg-white/95 shadow-2xl shadow-zinc-950/20 backdrop-blur-xl dark:border-emerald-900/50 dark:bg-[#0b0f17]/95 dark:shadow-[0_0_50px_rgba(16,185,129,0.12)] sm:right-6"
+            onKeyDown={(event) => {
+              if (event.key === "Escape") closeWidget();
+            }}
           >
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <p
-                  className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                    message.role === "user"
-                      ? "rounded-br-md bg-emerald-700 text-white"
-                      : message.role === "error"
-                        ? "rounded-bl-md border border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
-                        : "rounded-bl-md border border-zinc-200 bg-white text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-                  }`}
-                >
-                  {message.content}
-                </p>
+            <div className="flex items-center justify-between border-b border-zinc-200/80 bg-gradient-to-r from-emerald-50 to-teal-50/80 px-5 py-4 dark:border-emerald-900/40 dark:from-emerald-950/50 dark:to-teal-950/30">
+              <div className="flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-200/80 bg-white text-emerald-700 shadow-sm dark:border-emerald-800/60 dark:bg-zinc-900 dark:text-emerald-300">
+                  <Sparkles size={20} aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 id="ask-ai-title" className="font-bold text-zinc-900 dark:text-white">
+                    AI Concierge
+                  </h2>
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                    Ask about Nandi’s profile
+                  </p>
+                </div>
               </div>
-            ))}
-            {isLoading && (
-              <p className="w-fit rounded-2xl rounded-bl-md border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-500 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-                Thinking…
-              </p>
-            )}
-            <div ref={messagesEndRef} />
-          </div>
+              <button
+                type="button"
+                onClick={closeWidget}
+                className="rounded-xl p-2 text-zinc-500 transition hover:bg-white hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                aria-label="Close AI Concierge"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
 
-          <form onSubmit={sendQuestion} className="flex items-end gap-2 border-t border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900">
-            <label htmlFor="ask-ai-question" className="sr-only">Your question</label>
-            <textarea
-              id="ask-ai-question"
-              ref={inputRef}
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              placeholder="Ask about Nandi..."
-              maxLength={800}
-              rows={1}
-              className="max-h-24 min-h-11 flex-1 resize-y rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white dark:placeholder:text-zinc-500"
-            />
-            <button
-              type="submit"
-              disabled={!question.trim() || isLoading}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-              aria-label="Send question"
+            <div
+              className="flex-1 space-y-4 overflow-y-auto bg-zinc-50/80 p-4 dark:bg-zinc-950/60 sm:p-5"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions text"
+              aria-label="Chat messages"
             >
-              <Send size={17} aria-hidden="true" />
-            </button>
-          </form>
-        </section>
-      )}
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  <p
+                    className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                      message.role === "user"
+                        ? "rounded-br-md bg-emerald-700 text-white shadow-sm shadow-emerald-900/10"
+                        : message.role === "error"
+                          ? "rounded-bl-md border border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200"
+                          : "rounded-bl-md border border-zinc-200/80 bg-white text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-200"
+                    }`}
+                  >
+                    {message.content}
+                  </p>
+                </div>
+              ))}
 
-      <button
+              {messages.length === 1 && !isLoading && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {suggestedPrompts.map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      onClick={() => sendQuestion(prompt)}
+                      className="rounded-full border border-emerald-200 bg-white px-3 py-2 text-left text-xs font-medium text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-emerald-900/70 dark:bg-zinc-900/80 dark:text-emerald-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/40"
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {isLoading && (
+                <div className="flex items-center gap-2" role="status" aria-label="AI Concierge is typing">
+                  <span className="sr-only">AI Concierge is typing</span>
+                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-zinc-200/80 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+                    {[0, 1, 2].map((dot) => (
+                      <motion.span
+                        key={dot}
+                        className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                        animate={shouldReduceMotion ? {} : { y: [0, -4, 0], opacity: [0.45, 1, 0.45] }}
+                        transition={{
+                          duration: 0.8,
+                          repeat: shouldReduceMotion ? 0 : Infinity,
+                          delay: dot * 0.12,
+                          ease: "easeInOut",
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="flex items-end gap-2 border-t border-zinc-200/80 bg-white/90 p-3 backdrop-blur-xl dark:border-zinc-800 dark:bg-[#0b0f17]/95 sm:p-4"
+            >
+              <label htmlFor="ask-ai-question" className="sr-only">
+                Your question
+              </label>
+              <textarea
+                id="ask-ai-question"
+                ref={inputRef}
+                value={question}
+                onChange={(event) => setQuestion(event.target.value)}
+                placeholder="Ask a question..."
+                maxLength={800}
+                rows={1}
+                className="max-h-28 min-h-11 flex-1 resize-y rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-white dark:placeholder:text-zinc-500"
+              />
+              <button
+                type="submit"
+                disabled={!question.trim() || isLoading}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-md shadow-emerald-900/15 transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                aria-label="Send question"
+              >
+                <ArrowUp size={19} aria-hidden="true" />
+              </button>
+            </form>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+
+      <motion.button
         ref={toggleButtonRef}
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-950/25 transition hover:-translate-y-0.5 hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:right-6"
+        whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+        transition={springTransition}
+        className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-700 px-4 py-3 text-sm font-bold text-white shadow-xl shadow-emerald-950/25 backdrop-blur-xl hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 sm:right-6"
         aria-expanded={isOpen}
         aria-controls={isOpen ? "ask-ai-panel" : undefined}
-        aria-label={isOpen ? "Close Ask AI About Nandi" : "Ask AI About Nandi"}
+        aria-label={isOpen ? "Close AI Concierge" : "Ask AI About Nandi"}
       >
         {isOpen ? <X size={19} aria-hidden="true" /> : <MessageCircle size={19} aria-hidden="true" />}
         <span>Ask AI About Nandi</span>
-      </button>
+      </motion.button>
     </>
   );
 }

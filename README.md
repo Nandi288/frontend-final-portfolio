@@ -50,7 +50,7 @@ Follow these instructions to clone, run, and build the project locally:
 
 ### Prerequisites
 
-- Node.js (v18.0.0 or higher recommended)
+- Node.js (v22.0.0 or higher)
 - npm (v9.0.0 or higher)
 
 ### Installation Steps

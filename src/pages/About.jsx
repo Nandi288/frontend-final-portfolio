@@ -1,6 +1,9 @@
+import { motion, useReducedMotion } from "motion/react";
+import { Cloud, Code2, GitBranch, Server } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function About() {
+  const shouldReduceMotion = useReducedMotion();
   const skillCategories = [
     {
       title: "Backend & Architecture",
@@ -19,6 +22,7 @@ export default function About() {
       skills: ["Git & GitHub", "Agile / Scrum Sprints", "SOLID Principles", "AI Prompt Engineering", "Netlify Deployment"],
     },
   ];
+  const skillIcons = [Server, Code2, Cloud, GitBranch];
 
   const educationHistory = [
     {
@@ -41,11 +45,17 @@ export default function About() {
 
   return (
     <div className="py-8 space-y-16 max-w-5xl mx-auto">
-      <section className="relative rounded-[32px] border border-white/60 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl p-8 sm:p-12 shadow-xl shadow-zinc-200/50 dark:shadow-none overflow-hidden">
+      <section className="relative">
         <div className="absolute top-0 right-1/4 w-80 h-80 bg-emerald-500/10 dark:bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-4 flex justify-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <motion.div
+            className="lg:col-span-4 flex justify-center items-center rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white p-5 shadow-sm dark:bg-[#0b0f17] dark:shadow-[0_0_32px_rgba(16,185,129,0.05)]"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+          >
             <div className="relative w-56 h-72 sm:w-64 sm:h-80 rounded-3xl p-2 bg-gradient-to-tr from-emerald-500/30 via-white/40 dark:via-zinc-800 to-teal-400/30 shadow-2xl border border-white/80 dark:border-zinc-700">
               <img
                 src="/images/nandi-1.jpg"
@@ -56,9 +66,15 @@ export default function About() {
                 DUT ICT '26
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
+          <motion.div
+            className="lg:col-span-8 space-y-4 text-center lg:text-left rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white p-8 sm:p-10 shadow-sm dark:bg-[#0b0f17] dark:shadow-[0_0_32px_rgba(20,184,166,0.05)]"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+          >
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">
               ABOUT ME
             </span>
@@ -75,25 +91,25 @@ export default function About() {
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-medium">
               <strong>Professional Mission:</strong> To engineer maintainable, secure backend logic and intuitive interfaces that bridge community needs with production-ready software.
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Metrics Row */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md text-center shadow-sm">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0b0f17] border border-zinc-200/80 dark:border-zinc-800/80 text-center shadow-sm">
           <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">4+</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold mt-1">Hackathons Competed</p>
         </div>
-        <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md text-center shadow-sm">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0b0f17] border border-zinc-200/80 dark:border-zinc-800/80 text-center shadow-sm">
           <p className="text-3xl font-extrabold text-zinc-900 dark:text-white">5+</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold mt-1">Full-Stack Systems</p>
         </div>
-        <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md text-center shadow-sm">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0b0f17] border border-zinc-200/80 dark:border-zinc-800/80 text-center shadow-sm">
           <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">1st</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold mt-1">Place Incubation Award</p>
         </div>
-        <div className="p-5 rounded-2xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-md text-center shadow-sm">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#0b0f17] border border-zinc-200/80 dark:border-zinc-800/80 text-center shadow-sm">
           <p className="text-3xl font-extrabold text-zinc-900 dark:text-white">100%</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 font-semibold mt-1">Dedicated Problem Solver</p>
         </div>
@@ -112,11 +128,15 @@ export default function About() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {educationHistory.map((edu) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          {educationHistory.map((edu, index) => (
+            <motion.div
               key={edu.institution}
-              className="p-6 sm:p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md space-y-3 shadow-sm hover:border-emerald-500/50 transition"
+              className={`p-6 sm:p-8 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] space-y-3 shadow-sm hover:border-emerald-500/50 transition ${index === 0 ? "md:col-span-7" : "md:col-span-5"}`}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -135,7 +155,7 @@ export default function About() {
               <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed pt-2">
                 {edu.details}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -150,31 +170,43 @@ export default function About() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {skillCategories.map((cat) => (
-            <div
-              key={cat.title}
-              className="p-6 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md shadow-sm space-y-3"
-            >
-              <h3 className="text-base font-bold text-zinc-900 dark:text-white">
-                {cat.title}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 text-xs font-medium border border-zinc-200/60 dark:border-zinc-700/60"
-                  >
-                    {skill}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+          {skillCategories.map((cat, index) => {
+            const CategoryIcon = skillIcons[index];
+
+            return (
+              <motion.div
+                key={cat.title}
+                className={`space-y-4 rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-emerald-500/30 dark:bg-[#0b0f17] ${index % 2 === 0 ? "md:col-span-7" : "md:col-span-5"}`}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+              >
+                <h3 className="flex items-center gap-2 text-base font-bold text-zinc-900 dark:text-white">
+                  <span className="rounded-xl bg-emerald-50 p-2 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                    <CategoryIcon aria-hidden="true" size={17} />
                   </span>
-                ))}
-              </div>
-            </div>
-          ))}
+                  {cat.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {cat.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-300"
+                    >
+                      <CategoryIcon aria-hidden="true" size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between p-6 sm:p-8 rounded-3xl bg-zinc-100 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between p-6 sm:p-8 rounded-3xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-emerald-900/40">
         <div>
           <h3 className="font-bold text-zinc-900 dark:text-white text-base">Explore My Hackathons &amp; Industry Sprints</h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Review live demos, 1st place award milestones, and sprint deliverables.</p>

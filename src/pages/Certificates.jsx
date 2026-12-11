@@ -1,7 +1,9 @@
+import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 export default function Certificates() {
   const [filter, setFilter] = useState("all");
+  const shouldReduceMotion = useReducedMotion();
 
   const credentials = [
     {
@@ -98,11 +100,15 @@ export default function Certificates() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filtered.map((item) => (
-          <div
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+        {filtered.map((item, index) => (
+          <motion.div
             key={item.id}
-            className="p-6 rounded-3xl border border-white/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/50 backdrop-blur-md flex flex-col justify-between shadow-sm hover:border-emerald-500/50 transition"
+            className={`p-6 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] flex flex-col justify-between shadow-sm hover:border-emerald-500/50 transition ${index < 2 ? "md:col-span-6" : "md:col-span-4"}`}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
           >
             <div className="space-y-2">
               <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
@@ -142,7 +148,7 @@ export default function Certificates() {
                 </div>
               )}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

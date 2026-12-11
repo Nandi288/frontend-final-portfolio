@@ -1,6 +1,9 @@
+import { motion, useReducedMotion } from "motion/react";
 import { experiences } from "../data/experience";
 
 export default function Experience() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="py-8 space-y-8 max-w-5xl mx-auto">
       <div>
@@ -13,15 +16,19 @@ export default function Experience() {
         </p>
       </div>
 
-      <div className="space-y-6">
-        {experiences.map((exp) => (
-          <div
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+        {experiences.map((exp, index) => (
+          <motion.div
             key={exp.id}
             className={`p-6 sm:p-8 rounded-3xl border transition duration-200 ${
               exp.isOngoing
-                ? "bg-emerald-500/[0.04] dark:bg-emerald-500/[0.03] border-emerald-500/40 shadow-lg shadow-emerald-500/5"
-                : "bg-white/70 dark:bg-zinc-900/50 border-zinc-200/80 dark:border-zinc-800/80 hover:border-emerald-500/50 shadow-sm"
-            } backdrop-blur-md`}
+                ? "bg-emerald-50 dark:bg-zinc-900/80 border-emerald-300 dark:border-emerald-800/70 shadow-lg shadow-emerald-500/5"
+                : "bg-white dark:bg-[#0b0f17] border-zinc-200/80 dark:border-emerald-900/40 hover:border-emerald-500/50 shadow-sm"
+            } ${index === 0 ? "md:col-span-12" : "md:col-span-6"}`}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.24) }}
           >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div>
@@ -58,7 +65,7 @@ export default function Experience() {
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

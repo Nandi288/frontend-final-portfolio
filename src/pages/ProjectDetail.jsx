@@ -40,7 +40,7 @@ export default function ProjectDetail() {
       </div>
 
       {/* Main Hero Card */}
-      <div className="p-8 sm:p-12 rounded-[32px] border border-white/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl shadow-xl shadow-zinc-200/50 dark:shadow-none space-y-6">
+      <div className="p-8 sm:p-12 rounded-[32px] border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] shadow-sm dark:shadow-[0_0_40px_rgba(16,185,129,0.05)] space-y-6">
         <div>
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
             Case Study &amp; Architecture
@@ -89,7 +89,7 @@ export default function ProjectDetail() {
       </div>
 
       {/* Media Screenshot / Placeholder Frame */}
-      <div className="rounded-[32px] overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-xl shadow-zinc-200/30 dark:shadow-none">
+      <div className="rounded-[32px] overflow-hidden border border-zinc-200 dark:border-emerald-900/40 bg-zinc-100 dark:bg-zinc-900/80 shadow-sm">
         {project.image ? (
           <img
             src={project.image}
@@ -127,7 +127,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Tech Stack Sidebar */}
-        <div className="p-6 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md space-y-4 h-fit">
+        <div className="p-6 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] space-y-4 h-fit">
           <h3 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
             Technologies Used
           </h3>

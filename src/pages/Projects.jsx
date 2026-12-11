@@ -46,11 +46,11 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
         {projects.map((project, index) => (
           <motion.div
             key={project.id}
-            className="group border border-white/80 dark:border-zinc-800/80 rounded-3xl overflow-hidden bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition duration-200"
+            className={`group md:col-span-1 ${index === 0 ? "lg:col-span-7" : index === 1 ? "lg:col-span-5" : "lg:col-span-4"} border border-zinc-200/80 dark:border-emerald-900/40 rounded-3xl overflow-hidden bg-white dark:bg-[#0b0f17] flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-emerald-500/50 transition duration-200`}
             initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

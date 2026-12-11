@@ -53,7 +53,7 @@ export default function Contact() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Direct Info & Quick Copy */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="p-6 rounded-3xl border border-white/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md shadow-sm space-y-3">
+          <div className="p-6 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] shadow-sm space-y-3">
             <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">
               Direct Contact
             </span>
@@ -95,7 +95,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="p-6 rounded-3xl border border-white/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-md shadow-sm space-y-4">
+          <div className="p-6 rounded-3xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] shadow-sm space-y-4">
             <h2 className="text-sm font-bold text-zinc-900 dark:text-white uppercase tracking-wider">
               Connect Online
             </h2>
@@ -143,14 +143,14 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/40 text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
+          <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             Based in Durban, KwaZulu-Natal, South Africa
           </div>
         </div>
 
         {/* Right Column: Form Container */}
-        <div className="lg:col-span-7 p-8 sm:p-10 rounded-[32px] border border-white/80 dark:border-zinc-800/80 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl shadow-xl shadow-zinc-200/50 dark:shadow-none">
+        <div className="lg:col-span-7 p-8 sm:p-10 rounded-[32px] border border-zinc-200/80 dark:border-emerald-900/40 bg-white dark:bg-[#0b0f17] shadow-sm dark:shadow-[0_0_40px_rgba(20,184,166,0.05)]">
           <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 tracking-widest uppercase">
             Send a Message
           </span>
