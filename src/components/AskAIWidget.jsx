@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
 
+const CHAT_ENDPOINT = "/.netlify/functions/chat";
+const CHAT_TIMEOUT_MS = 15_000;
+const GENERIC_ERROR = "The AI Concierge is temporarily unavailable. Please try again.";
+
 const suggestedPrompts = [
   "What is Nandi's role at CVSpan?",
   "Show her C# and React projects",
@@ -56,25 +60,36 @@ export default function AskAIWidget() {
     setQuestion("");
     setIsLoading(true);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
+
     try {
-      const response = await fetch("/.netlify/functions/chat", {
+      const response = await fetch(CHAT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ question: trimmedQuestion, history }),
+        signal: controller.signal,
       });
 
-      let result;
+      const rawBody = await response.text();
+      let result = {};
       try {
-        result = await response.json();
+        result = rawBody ? JSON.parse(rawBody) : {};
       } catch {
-        result = {};
+        // Not JSON (for example an HTML 404 page when the function isn't running).
       }
 
       if (!response.ok || typeof result?.answer !== "string") {
         console.error(
-          `[AI Concierge] Chat function returned HTTP ${response.status}${result?.code ? ` (${result.code})` : ""}.`,
+          `[AI Concierge] HTTP ${response.status}${result?.code ? ` (${result.code})` : ""}`,
+          result?.detail ?? rawBody.slice(0, 200),
         );
-        throw new Error(result?.error || "The AI Concierge is temporarily unavailable. Please try again.");
+        if (response.status === 404) {
+          console.error(
+            "[AI Concierge] The function was not found. Locally, run `netlify dev` and open http://localhost:8888 (plain `vite` does not serve Netlify functions).",
+          );
+        }
+        throw new Error(result?.error || GENERIC_ERROR);
       }
 
       setMessages((current) => [
@@ -82,18 +97,21 @@ export default function AskAIWidget() {
         { id: `${Date.now()}-answer`, role: "assistant", content: result.answer },
       ]);
     } catch (error) {
-      if (error instanceof TypeError) {
-        console.error("[AI Concierge] Chat function request failed (network error).");
+      let message = GENERIC_ERROR;
+      if (error?.name === "AbortError") {
+        console.error("[AI Concierge] Request timed out in the browser.");
+        message = "The AI Concierge took too long to respond. Please try again.";
+      } else if (error instanceof TypeError) {
+        console.error("[AI Concierge] Network error:", error.message);
+      } else if (error instanceof Error && error.message) {
+        message = error.message;
       }
       setMessages((current) => [
         ...current,
-        {
-          id: `${Date.now()}-error`,
-          role: "error",
-          content: error instanceof Error ? error.message : "Something went wrong. Please try again.",
-        },
+        { id: `${Date.now()}-error`, role: "error", content: message },
       ]);
     } finally {
+      clearTimeout(timeoutId);
       setIsLoading(false);
     }
   };
