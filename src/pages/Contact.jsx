@@ -143,9 +143,20 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-cyan-500/40 bg-white dark:bg-[#151e29] text-xs text-zinc-500 dark:text-zinc-400 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-500" />
-            Based in Durban, KwaZulu-Natal, South Africa
+          <div className="p-4 rounded-2xl border border-zinc-200/80 dark:border-cyan-500/40 bg-white dark:bg-[#151e29] text-xs text-zinc-500 dark:text-zinc-400 space-y-3">
+            <div className="w-full h-40 md:h-48 overflow-hidden rounded-2xl border border-slate-100 dark:border-slate-800/60">
+              <img
+                src="/durban-map.jpeg"
+                alt="Isometric 3D map of Durban's coastline and city centre"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-500" />
+              Based in Durban, KwaZulu-Natal, South Africa
+            </div>
           </div>
         </div>
 
