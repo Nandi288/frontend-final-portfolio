@@ -6,7 +6,7 @@ import { env } from "node:process";
 // force a specific model to be tried first.
 const MODELS = [
   ...new Set(
-    [env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"].filter(Boolean),
+    [env.GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"].filter(Boolean),
   ),
 ];
 
@@ -120,8 +120,9 @@ function buildConfig(model, timeoutMs) {
     systemInstruction: SYSTEM_INSTRUCTION,
     maxOutputTokens: 300,
     temperature: 0.4,
+    // Client-side timeout only. Do NOT use httpOptions.timeout: the SDK also sends
+    // it to Google as a server deadline, and Google rejects anything under 10s.
     abortSignal: AbortSignal.timeout(timeoutMs),
-    httpOptions: { timeout: timeoutMs },
   };
   // Gemini 2.5 "thinking" tokens count against maxOutputTokens and can leave
   // the reply empty, so thinking is switched off. Gemini 3.x Flash-Lite already
