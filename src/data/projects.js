@@ -2,22 +2,26 @@ export const projects = [
   {
     id: "indlela",
     title: "Indlela",
-    tagline: "Youth Empowerment & Work Readiness Platform",
-    description: "An ASP.NET Core 8 MVC and C# youth empowerment and work readiness platform connecting youth to career roadmaps and mentorship.",
-    fullDescription: "Indlela was designed and engineered to address youth unemployment by delivering structured career roadmaps, skill pathways, and mentorship opportunities. Built with ASP.NET Core 8 MVC, Entity Framework Core, SQL Server, and a responsive frontend, and presented across hackathons.",
+    tagline: "Youth Career & Work-Readiness Portal",
+    description:
+      "Helps unemployed South African youth transition into tech and formal careers through structured skill roadmaps, CV readiness tools, and 1-on-1 mentor matching.",
+    fullDescription:
+      "Engineered to tackle youth unemployment by replacing fragmented job searches with guided career roadmaps, milestone tracking, and mentor matching. Built with ASP.NET Core 8 MVC, Entity Framework Core, and SQL Server, featuring role-based portals for mentees and mentors and deployed on Microsoft Azure.",
     tags: ["C#", "ASP.NET Core 8", "SQL Server", "MVC", "Tailwind CSS"],
     image: "/images/indlela.png",
     liveUrl: "https://indlela-theway-c5ewandbgbd4g0fe.southafricanorth-01.azurewebsites.net",
-    githubUrl: "https://github.com/Nandi288/Indlela", 
+    githubUrl: "https://github.com/Nandi288/Indlela",
     featured: true,
     iconType: "web",
   },
   {
     id: "vision-scribe",
     title: "VisionScribe",
-    tagline: "AI Cloud Intelligence Application",
-    description: "An ASP.NET Core (.NET 8) platform integrating Azure Computer Vision APIs and Blob Storage to parse, tag, and describe images.",
-    fullDescription: "Built with an in-memory caching layer (IMemoryCache) for high performance. Integrates Azure Cognitive Services to extract insights, tags, and automated descriptions from media uploads.",
+    tagline: "AI Image Analysis & Alt-Text Generator",
+    description:
+      "Automates image captioning, object tagging, and accessibility alt-text generation for media uploads using Azure Computer Vision and cached cloud storage.",
+    fullDescription:
+      "Solves manual media cataloging and web accessibility bottlenecks by processing uploaded images through Azure Cognitive Services to generate human-readable descriptions and confidence-scored tags. Backed by Azure Blob Storage and an IMemoryCache layer in .NET 8 to eliminate redundant API calls and cut response latency.",
     tags: ["C#", "ASP.NET Core", "Azure AI", "Blob Storage", "IMemoryCache"],
     image: "/images/vision-scribe.png",
     liveUrl: "#",
@@ -28,9 +32,11 @@ export const projects = [
   {
     id: "her-cycle",
     title: "HerCycle Marketplace",
-    tagline: "KZN Imbokodo Hackathon Project",
-    description: "A B2B platform enabling female entrepreneurs to advertise menstrual health products with period-tracker app integration workflows.",
-    fullDescription: "Architected under tight sprint constraints during the KZN Imbokodo Hackathon. Focuses on female enterprise empowerment, product catalogs, and vendor onboarding.",
+    tagline: "Women's Health B2B Commerce Platform",
+    description:
+      "Connects female-owned wellness brands with customers through a curated menstrual-health storefront integrated with cycle-tracking workflows.",
+    fullDescription:
+      "Architected under sprint constraints for the KZN Imbokodo Women's Hackathon to give local female entrepreneurs a dedicated digital sales channel. Combines vendor onboarding, product catalog management, and cycle-aware product recommendations in a full-stack ASP.NET MVC and SQL Server solution.",
     tags: ["C#", "ASP.NET MVC", "SQL Server", "Marketplace"],
     image: "/images/Hercycle.png",
     liveUrl: "#",
@@ -41,9 +47,11 @@ export const projects = [
   {
     id: "eco-rewards",
     title: "Eco Rewards System",
-    tagline: "Smart Recycling System",
-    description: "Web application incentivizing recycling habits with dynamic Chart.js visualizations, automated PDF receipts, and Excel exports.",
-    fullDescription: "Encourages e-waste and glass recycling tracking in eThekwini. Implements dynamic Chart.js dashboards, iTextSharp for receipts, and EPPlus for report generation.",
+    tagline: "Municipal Recycling & Rewards Tracker",
+    description:
+      "Incentivizes community glass and e-waste recycling in eThekwini by converting verified drop-offs into redeemable points, live analytics, and audit exports.",
+    fullDescription:
+      "Built to boost local recycling participation across Durban drop-off sites by turning waste weights into trackable reward points. Features interactive Chart.js environmental impact dashboards, automated PDF drop-off receipts via iTextSharp, and downloadable Excel compliance reports generated with EPPlus.",
     tags: ["C#", "ASP.NET MVC", "SQL Server", "Chart.js", "iTextSharp", "EPPlus"],
     image: "/images/Ecorewards.png",
     liveUrl: "https://ecorewards-sa-cmeeangqfzegcfcg.centralindia-01.azurewebsites.net",
@@ -54,9 +62,11 @@ export const projects = [
   {
     id: "student-management",
     title: "Student Management System",
-    tagline: "Azure Cloud Academic Project",
-    description: "Full-stack student portal hosted on Azure App Services featuring OAuth 2.0 (Google/GitHub), Azure Cosmos DB, and Blob Storage.",
-    fullDescription: "Engineered as an enterprise cloud application incorporating Role-Based Access Control (RBAC), Cosmos DB data persistence, and Blob Storage SAS tokens.",
+    tagline: "Cloud-Native Academic Records Portal",
+    description:
+      "Streamlines student enrollment, document uploads, and role-based academic administration with Google/GitHub single sign-on on Microsoft Azure.",
+    fullDescription:
+      "Designed as a scalable, multi-role academic administration portal supporting students, lecturers, and registrars. Implements OAuth 2.0 authentication (Google and GitHub), fine-grained Role-Based Access Control (RBAC), low-latency Azure Cosmos DB storage, and time-limited SAS tokens for secure Blob Storage document access.",
     tags: ["ASP.NET Core", "Azure", "Cosmos DB", "OAuth 2.0", "RBAC"],
     image: "/images/future-tech.png",
     liveUrl: "#",
@@ -67,9 +77,11 @@ export const projects = [
   {
     id: "pirana-security",
     title: "Security Management System",
-    tagline: "Pirana Guarding Enterprise Solution",
-    description: "Production-level application managing guard rosters, site placements, and incident reports with QR code check-outs.",
-    fullDescription: "Developed for Pirana Guarding to manage guard allocations, incident tracking, and site patrol compliance, deployed to Azure App Services.",
+    tagline: "Guard Dispatch & Patrol Verification System",
+    description:
+      "Replaces paper guard logs with real-time shift scheduling, client site assignments, incident reporting, and QR-verified patrol check-ins.",
+    fullDescription:
+      "Built for Pirana Guarding to give operations managers live visibility over security personnel across client sites. Digitizes shift rosters, structured incident escalation logs, and on-site QR code patrol scans in an Azure-hosted ASP.NET MVC and SQL Server system.",
     tags: ["C#", "ASP.NET MVC", "SQL Server", "Azure App Services"],
     image: "/images/pirana.png",
     liveUrl: "#",
@@ -80,11 +92,13 @@ export const projects = [
   {
     id: "memory-match",
     title: "Memory Match Game",
-    tagline: "Android Mobile Application",
-    description: "An interactive card-matching game for Android devices featuring persistent local high-score tracking using SQLite.",
-    fullDescription: "Built with native Java and XML in Android Studio. Features multiple difficulty tiers, timed rounds, and a SQLite local persistence layer.",
+    tagline: "Offline-First Native Android Game",
+    description:
+      "Challenges players with progressive timed card-matching rounds and persists local leaderboard scores offline on Android devices.",
+    fullDescription:
+      "Developed natively in Java and XML using Android Studio to deliver smooth, zero-latency gameplay without requiring an internet connection. Implements custom game-state timers, multi-tier board grids, and an embedded SQLite database to store and rank personal best scores.",
     tags: ["Java", "Android Studio", "SQLite", "XML"],
-    image: null, 
+    image: null,
     liveUrl: "#",
     githubUrl: "https://github.com/Nandi288/MemoryMatchGame",
     featured: false,
